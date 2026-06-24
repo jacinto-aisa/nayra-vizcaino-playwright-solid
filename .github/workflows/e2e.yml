@@ -1,0 +1,54 @@
+name: Tests | E2E Playwright
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: E2E completo
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: http://cursosnet.net/nayravizcaino/dos/
+      MAX_PAGES_TO_CHECK: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Discover site
+        run: npm run discover
+
+      - name: Functional coverage gate
+        run: npm run coverage:functional
+
+      - name: Run E2E tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+            reports/discovery

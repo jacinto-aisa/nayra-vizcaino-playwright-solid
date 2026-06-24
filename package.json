@@ -1,0 +1,55 @@
+{
+  "name": "nayra-vizcaino-playwright-solid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proyecto didáctico Playwright con SOLID, POM, COM, fixtures, flows y GitHub Actions para http://cursosnet.net/nayravizcaino/dos/",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test tests",
+    "test:critical": "playwright test tests/critical",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "PWDEBUG=1 playwright test",
+    "report": "playwright show-report",
+    "discover": "tsx scripts/discover-site.ts",
+    "coverage:functional": "tsx scripts/functional-coverage.ts",
+    "quality:assets": "tsx scripts/capture-quality-assets.ts",
+    "quality:html": "npm run quality:assets && htmlhint \".quality/html/**/*.html\"",
+    "quality:css": "npm run quality:assets && stylelint \".quality/css/**/*.css\" --allow-empty-input",
+    "quality:js": "eslint . --ext .ts,.js,.cjs,.mjs",
+    "quality:playwright": "playwright test --list && playwright test tests/smoke tests/critical --project=chromium",
+    "quality": "npm run quality:js && npm run quality:html && npm run quality:css && npm run quality:playwright",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "sonar:scan": "sonar-scanner"
+  },
+  "keywords": [
+    "playwright",
+    "solid",
+    "pom",
+    "component-object-model",
+    "fixtures",
+    "e2e",
+    "github-actions"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.54.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "axe-core": "^4.10.3",
+    "eslint": "^8.57.1",
+    "eslint-plugin-playwright": "^1.6.2",
+    "htmlhint": "^1.1.4",
+    "prettier": "^3.5.3",
+    "sonar-scanner": "^3.1.0",
+    "stylelint": "^16.14.1",
+    "stylelint-config-standard": "^37.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3",
+    "@types/node": "^22.15.30"
+  }
+}

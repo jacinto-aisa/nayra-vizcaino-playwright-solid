@@ -1,0 +1,53 @@
+name: Quality | HTML CSS JS Playwright
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Calidad estática y smoke Playwright
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: http://cursosnet.net/nayravizcaino/dos/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: ESLint JS/TS/Playwright
+        run: npm run quality:js
+
+      - name: HTMLHint
+        run: npm run quality:html
+
+      - name: Stylelint
+        run: npm run quality:css
+
+      - name: Playwright smoke/critical
+        run: npm run quality:playwright
+
+      - name: Upload quality assets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-assets
+          path: |
+            .quality
+            playwright-report
+            test-results
